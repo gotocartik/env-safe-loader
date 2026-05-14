@@ -1,23 +1,23 @@
-# env-safe-loader
+# env-safe-loader-pro
 
 > **Safe, zero-dependency environment variable validation for Node.js (ESM).**  
 > Validate, coerce, and protect your runtime config — before your app breaks in production.
 
-[![npm version](https://img.shields.io/npm/v/env-safe-loader)](https://www.npmjs.com/package/env-safe-loader)
-[![npm downloads](https://img.shields.io/npm/dm/env-safe-loader)](https://www.npmjs.com/package/env-safe-loader)
-[![license](https://img.shields.io/npm/l/env-safe-loader)](LICENSE)
-[![node current](https://img.shields.io/node/v/env-safe-loader)](https://nodejs.org/)
+[![npm version](https://img.shields.io/npm/v/env-safe-loader-pro)](https://www.npmjs.com/package/env-safe-loader-pro)
+[![npm downloads](https://img.shields.io/npm/dm/env-safe-loader-pro)](https://www.npmjs.com/package/env-safe-loader-pro)
+[![license](https://img.shields.io/npm/l/env-safe-loader-pro)](LICENSE)
+[![node current](https://img.shields.io/node/v/env-safe-loader-pro)](https://nodejs.org/)
 
 Every Node.js app relies on `process.env` — but raw environment variables are **always strings**, often missing, and silently `undefined`. One typo in your `.env` file or a missing variable in production can cause cryptic runtime errors that take hours to debug.
 
-**env-safe-loader** wraps `process.env` in a JavaScript `Proxy` so you can validate, transform, and safely access environment variables with a clean, chainable API. If something's wrong, you get a **clear, colored error message** instantly — at startup, not at 3 AM when your server crashes.
+**env-safe-loader-pro** wraps `process.env` in a JavaScript `Proxy` so you can validate, transform, and safely access environment variables with a clean, chainable API. If something's wrong, you get a **clear, colored error message** instantly — at startup, not at 3 AM when your server crashes.
 
 ---
 
 ## Features
 
 - ✅ **Zero dependencies** — no `chalk`, no `lodash`, no bloat
-- ✅ **ESM native** — `import { env } from "env-safe-loader"`
+- ✅ **ESM native** — `import { env } from "env-safe-loader-pro"`
 - ✅ **Proxy-based** — access any env var without predefining a schema
 - ✅ **7 validators** — `required`, `number`, `boolean`, `enum`, `default`, `url`, `email`
 - ✅ **Colored error messages** — red for errors, yellow for warnings, white for debug
@@ -29,7 +29,7 @@ Every Node.js app relies on `process.env` — but raw environment variables are 
 ## Install
 
 ```bash
-npm install env-safe-loader
+npm install env-safe-loader-pro
 ```
 
 > Requires Node.js **16+** (ESM).  
@@ -40,7 +40,7 @@ npm install env-safe-loader
 ## Quick Start
 
 ```js
-import { env } from "env-safe-loader";
+import { env } from "env-safe-loader-pro";
 
 // Coerce to number
 const PORT = env.PORT.number();
@@ -237,7 +237,7 @@ Errors are color-coded in the terminal (no dependencies — pure ANSI escape cod
 ### Exported Helpers
 
 ```js
-import { env, warn, debug } from "env-safe-loader";
+import { env, warn, debug } from "env-safe-loader-pro";
 
 warn("Redis connection timeout, using default");
 // ⚠ Redis connection timeout, using default
@@ -253,7 +253,7 @@ debug("Loaded config for environment: development");
 ### Express / Fastify Server
 
 ```js
-import { env } from "env-safe-loader";
+import { env } from "env-safe-loader-pro";
 
 const config = {
   port: env.PORT.default("3000").number(),
@@ -270,7 +270,7 @@ console.log(`Server starting on port ${config.port} (${config.nodeEnv})`);
 
 ```js
 import pg from "pg";
-import { env } from "env-safe-loader";
+import { env } from "env-safe-loader-pro";
 
 const pool = new pg.Pool({
   host: env.DB_HOST.required(),
@@ -286,7 +286,7 @@ const pool = new pg.Pool({
 
 ```js
 // next.config.js
-import { env } from "env-safe-loader";
+import { env } from "env-safe-loader-pro";
 
 export default {
   publicRuntimeConfig: {
@@ -305,7 +305,7 @@ export default {
 
 ```js
 // config.js
-import { env } from "env-safe-loader";
+import { env } from "env-safe-loader-pro";
 
 export const config = {
   port: env.PORT.number(),
@@ -344,14 +344,14 @@ npm install dotenv
 
 ```js
 import "dotenv/config";
-import { env } from "env-safe-loader";
+import { env } from "env-safe-loader-pro";
 ```
 
 ---
 
 ## Why not just use `process.env`?
 
-| Issue | `process.env` | `env-safe-loader` |
+| Issue | `process.env` | `env-safe-loader-pro` |
 |-------|---------------|-------------------|
 | Always string | ✅ Yes | ✅ but can coerce |
 | Missing = `undefined` | ✅ Yes, silently | ❌ Throws clearly |
@@ -378,7 +378,7 @@ import { env } from "env-safe-loader";
 - [`env-smart`](https://www.npmjs.com/package/env-smart) — env loading with types
 - [`envalid`](https://www.npmjs.com/package/envalid) — environment variable validation
 
-**env-safe-loader** is smaller, zero-dependency, and focused purely on validation + coercion — no file loading, no schema objects, just a clean Proxy API.
+**env-safe-loader-pro** is smaller, zero-dependency, and focused purely on validation + coercion — no file loading, no schema objects, just a clean Proxy API.
 
 ---
 
