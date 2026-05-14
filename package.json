@@ -1,6 +1,9 @@
 {
-  "name": "env-safe-loader-pro",
-  "version": "2.0.0",
+  "name": "env-shield-pro",
+  "version": "3.0.0",
+  "bin": {
+    "env-shield-pro": "./cli.js"
+  },
   "description": "Safe environment variable validation for Node.js",
   "main": "index.js",
   "type": "module",
