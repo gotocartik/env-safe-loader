@@ -1,0 +1,25 @@
+{
+  "name": "env-safe-loader",
+  "version": "1.0.0",
+  "description": "Safe environment variable validation for Node.js",
+  "main": "index.js",
+  "type": "module",
+  "keywords": [
+    "dotenv",
+    "env",
+    "environment",
+    "validation",
+    "nodejs",
+    "config"
+  ],
+  "author": "Karthik",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gotocartik/env-safe-loader.git"
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://buymeacoffee.com/gotocartik"
+  }
+}
