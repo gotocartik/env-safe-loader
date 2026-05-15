@@ -1,6 +1,6 @@
 {
   "name": "env-shield-pro",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "bin": {
     "env-shield-pro": "./cli.js"
   },
