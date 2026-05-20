@@ -3,6 +3,7 @@
 > Zero-dependency env variable validation for Node.js (ESM).  
 > Validate, coerce, and fail fast — before production breaks.
 
+[![npm](https://img.shields.io/npm/dt/env-shield-pro)](https://www.npmjs.com/package/env-shield-pro)
 [![npm](https://img.shields.io/npm/dw/env-shield-pro)](https://www.npmjs.com/package/env-shield-pro)
 [![npm version](https://img.shields.io/npm/v/env-shield-pro)](https://www.npmjs.com/package/env-shield-pro)
 [![license](https://img.shields.io/npm/l/env-shield-pro)](LICENSE)

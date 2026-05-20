@@ -10,6 +10,8 @@
   "keywords": [
     "dotenv",
     "env",
+    "custom-error-messages",
+    "custom-validation",
     "environment",
     "environment-variables",
     "env-file",

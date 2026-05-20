@@ -26,28 +26,32 @@ function error(message) {
 function createEnvHandler(key) {
   const value = process.env[key];
 
+  function msg(custom, fallback) {
+    return typeof custom === "string" ? custom : custom?.message || fallback;
+  }
+
   return {
-    required() {
+    required(opts) {
       if (
         value === undefined ||
         value === null ||
         value === ""
       ) {
         error(
-          `Missing required env variable: ${key}`
+          msg(opts, `Missing required env variable: ${key}`)
         );
       }
 
       return value;
     },
 
-    number() {
+    number(opts) {
       if (
         value === undefined ||
         value === ""
       ) {
         error(
-          `Missing env variable: ${key}`
+          msg(opts, `Missing env variable: ${key}`)
         );
       }
 
@@ -55,39 +59,39 @@ function createEnvHandler(key) {
 
       if (isNaN(num)) {
         error(
-          `${key} must be a valid number`
+          msg(opts, `${key} must be a valid number`)
         );
       }
 
       return num;
     },
 
-    boolean() {
+    boolean(opts) {
       if (
         value === undefined ||
         value === ""
       ) {
         error(
-          `Missing env variable: ${key}`
+          msg(opts, `Missing env variable: ${key}`)
         );
       }
 
       return value === "true";
     },
 
-    enum(options = []) {
+    enum(options = [], opts) {
       if (
         value === undefined ||
         value === ""
       ) {
         error(
-          `Missing env variable: ${key}`
+          msg(opts, `Missing env variable: ${key}`)
         );
       }
 
       if (!options.includes(value)) {
         error(
-          `${key} must be one of: ${options.join(", ")}`
+          msg(opts, `${key} must be one of: ${options.join(", ")}`)
         );
       }
 
@@ -109,13 +113,13 @@ function createEnvHandler(key) {
       return value;
     },
 
-    url() {
+    url(opts) {
       if (
         value === undefined ||
         value === ""
       ) {
         error(
-          `Missing env variable: ${key}`
+          msg(opts, `Missing env variable: ${key}`)
         );
       }
 
@@ -123,20 +127,20 @@ function createEnvHandler(key) {
         new URL(value);
       } catch {
         error(
-          `${key} must be a valid URL`
+          msg(opts, `${key} must be a valid URL`)
         );
       }
 
       return value;
     },
 
-    email() {
+    email(opts) {
       if (
         value === undefined ||
         value === ""
       ) {
         error(
-          `Missing env variable: ${key}`
+          msg(opts, `Missing env variable: ${key}`)
         );
       }
 
@@ -145,7 +149,7 @@ function createEnvHandler(key) {
 
       if (!emailRegex.test(value)) {
         error(
-          `${key} must be a valid email`
+          msg(opts, `${key} must be a valid email`)
         );
       }
 
